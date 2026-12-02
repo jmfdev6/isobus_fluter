@@ -12,7 +12,7 @@ Este projeto vai ser apresentado ao vivo no **DevFest Cerrado Nortão 2026**. El
 
 A cabine (a tela do trator). O Task Controller manda a taxa da zona (16 mil/ha) e corta a seção 6, que passaria sobre o que já foi plantado. A tela no meio ("Seeder Example") é a do [`seeder_example`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/main/examples/seeder_example) da AgIsoStack++: o implemento a manda pela rede e a cabine desenha.
 
-> 📘 **Quer fazer cada parte à mão?** O [passo a passo na documentação](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/) vai do Linux limpo até os apps Flutter conversando na `vcan0`.
+> 📘 **Quer fazer cada parte à mão?** O [passo a passo na documentação](https://jmfdev6.github.io/isobus_fluter/) vai do Linux limpo até os apps Flutter conversando na `vcan0`.
 
 ---
 
@@ -148,7 +148,7 @@ O `./demo.sh instalar` faz isto, na ordem. Se preferir fazer à mão (ou não us
 2. O Flutter **3.47.9**: pelo [mise](https://mise.jdx.dev) (`curl https://mise.run | sh`; o `mise.toml` do projeto escolhe a versão) ou instalado do jeito tradicional.
 3. Compilar tudo: `./demo.sh preparar`.
 
-Para fazer cada parte à mão, sem o `demo.sh`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/).
+Para fazer cada parte à mão, sem o `demo.sh`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/).
 
 ---
 
@@ -191,7 +191,7 @@ ferramentas/       os scripts que geram os modelos 3D (e o original CC0 do trato
 demo.sh            prepara, liga, desliga e testa tudo
 ```
 
-Para rodar cada parte à mão e ver as mensagens na `vcan0`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/).
+Para rodar cada parte à mão e ver as mensagens na `vcan0`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/).
 
 ---
 

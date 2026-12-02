@@ -56,8 +56,7 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Início: index.md
-  - Passo a passo: passo-a-passo.md
+  - Passo a passo: index.md
   - Se der errado: problemas.md
   - Créditos e origem: creditos.md
 
