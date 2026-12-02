@@ -1,5 +1,18 @@
 # Instalação
 
+## Jeito rápido
+
+```bash
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
+cd isobus_flutter
+./demo.sh instalar     # só na primeira vez: pede a senha, instala e compila (15-30 min)
+./demo.sh iniciar      # abre a Cabine ISOBUS e o Simulador do trator
+```
+
+No simulador: **W** acelera, **A**/**D** viram, **C** troca a câmera. Para desligar: `./demo.sh parar`. Para só assistir, com o trator andando sozinho: `./demo.sh iniciar --automatico`.
+
+O resto desta página explica o que o `instalar` faz, para quem quer instalar à mão ou não usa Ubuntu.
+
 ## Requisitos
 
 | | |
@@ -8,7 +21,7 @@
 | Compilador | GCC ou Clang com C++17, CMake ≥ 3.16; Ninja é opcional (mais rápido) |
 | Flutter | **3.47.9** (Dart 3.13.7), fixado no [`mise.toml`](https://github.com/jmfdev6/isobus_flutter/blob/main/mise.toml). O Flutter GPU exige 3.47.1 ou mais novo. |
 | GTK | `libgtk-3-dev` e `pkg-config` (o *embedder* Linux do Flutter) |
-| Opcional | `can-utils` (`candump`, `cansend`), um volante ou gamepad em `/dev/input/js0` |
+| Opcional | `can-utils` (`candump`, `cansend`) |
 
 ```bash
 sudo apt update
@@ -22,7 +35,7 @@ curl https://mise.run | sh
 echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc   # e abra um terminal novo
 ```
 
-O `./demo.sh preparar` roda `mise trust` e `mise install` sozinho. Sem o mise, instale o Flutter 3.47.9 pelo [guia oficial](https://docs.flutter.dev/get-started/install/linux) e confira `flutter doctor` (a linha *Linux toolchain* precisa estar ✓). O `demo.sh` usa o `mise exec` quando o mise existe e o `flutter` do `PATH` quando não.
+O `./demo.sh instalar` instala o mise se faltar (e o `preparar` roda `mise trust` e `mise install`). Sem o mise, instale o Flutter 3.47.9 pelo [guia oficial](https://docs.flutter.dev/get-started/install/linux) e confira `flutter doctor` (a linha *Linux toolchain* precisa estar ✓). O `demo.sh` usa o `mise exec` quando o mise existe e o `flutter` do `PATH` quando não.
 
 ## Código
 
@@ -81,8 +94,8 @@ Há dois jeitos de ter uma `vcan0`:
     ```
     A bolha usa `unshare -rn` (namespaces de usuário e de rede) e `nsenter --preserve-credentials`: você continua sendo você (mesmo `$HOME`, mesmo display), mas numa rede só sua. É o padrão do `demo.sh` quando não há `vcan0`.
 
-!!! warning "Ubuntu 24.04+"
-    O AppArmor bloqueia namespaces de usuário sem privilégio (`kernel.apparmor_restrict_unprivileged_userns=1`). O `bolha.sh` detecta e sugere `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`, ou o caminho com sudo.
+!!! note "Ubuntu 24.04+"
+    O AppArmor bloqueia namespaces de usuário sem privilégio (`kernel.apparmor_restrict_unprivileged_userns=1`), e a bolha não sobe. O `./demo.sh iniciar` percebe e cria a `vcan0` do sistema com `sudo` (`setup_vcan.sh`), pedindo a senha. Para a bolha funcionar sem senha: `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`.
 
 ## Conferir
 

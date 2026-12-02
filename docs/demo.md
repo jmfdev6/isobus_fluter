@@ -4,6 +4,7 @@ O [`demo.sh`](https://github.com/jmfdev6/isobus_flutter/blob/main/demo.sh) é a 
 
 | Comando | O que faz |
 |---|---|
+| `./demo.sh instalar` | primeira vez: `apt install` dos pacotes do sistema (com sudo), o mise se faltar, e o `preparar` |
 | `./demo.sh preparar` | submódulo, Flutter do mise, C++ (CMake), `pub get` e build release dos dois apps |
 | `./demo.sh iniciar [opções]` | rede, cabine, plantadeira e simulador, na ordem certa |
 | `./demo.sh parar` | mata os processos guardados em `.demo/*.pid` e destrói a bolha |

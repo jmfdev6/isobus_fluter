@@ -16,18 +16,102 @@ A cabine (a tela do trator). O Task Controller manda a taxa da zona (16 mil/ha) 
 
 ---
 
+## Rodar em 4 comandos
+
+Num **Linux** (Ubuntu 22.04 ou mais novo), abra um terminal (**Ctrl + Alt + T**) e cole um comando de cada vez:
+
+```bash
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
+cd isobus_flutter
+./demo.sh instalar
+./demo.sh iniciar
+```
+
+| Comando | O que acontece | Quanto demora |
+|---|---|---|
+| `git clone ...` e `cd ...` | baixa o projeto e entra na pasta | 1 minuto |
+| `./demo.sh instalar` | pede a **sua senha** (ao digitar, nada aparece, é normal), instala os programas, baixa o Flutter certo e compila tudo. **Só na primeira vez.** | 15 a 30 minutos ☕ |
+| `./demo.sh iniciar` | cria a rede CAN virtual e abre **duas janelas**: a **Cabine ISOBUS** e o **Simulador do trator** | 15 segundos |
+
+✅ **Deu certo se** as duas janelas abrirem. Elas abrem uma em cima da outra: arraste uma para o lado. A tela da plantadeira (*Seeder Example*) aparece na cabine depois de uns 10 segundos.
+
+**Agora dirija:** clique na janela do simulador e aperte **W** para acelerar, **A** e **D** para virar. Na cabine, veja os funis da plantadeira ligando e desligando sozinhos.
+
+**Para desligar:** `./demo.sh parar`. Nas próximas vezes, basta `cd isobus_flutter` e `./demo.sh iniciar`.
+
+> 💡 Para colar no terminal, use **Ctrl + Shift + V**.
+>
+> 🪟 **Windows?** Use o [WSL2](https://learn.microsoft.com/pt-br/windows/wsl/install) com Ubuntu e siga os mesmos comandos. 🍎 **Mac?** Não funciona: o macOS não tem rede CAN virtual.
+>
+> Precisa de uns **10 GB** livres e de internet na primeira vez. Não precisa saber programar.
+
+### Só quer assistir?
+
+```bash
+./demo.sh iniciar --automatico
+```
+
+Ninguém dirige: o trator anda sozinho pelo campo e você só assiste. Bom para deixar rodando num telão.
+
+---
+
 ## Sumário
 
-- [O que é isso, em palavras simples](#o-que-é-isso-em-palavras-simples)
-- [O que você vai ver funcionando](#o-que-você-vai-ver-funcionando)
-- [Do que você precisa](#do-que-você-precisa)
-- [Instalação, passo a passo](#instalação-passo-a-passo)
+- [Rodar em 4 comandos](#rodar-em-4-comandos)
 - [Como dirigir o trator](#como-dirigir-o-trator)
 - [Outras coisas para testar](#outras-coisas-para-testar)
 - [Se der errado](#se-der-errado)
+- [O que é isso, em palavras simples](#o-que-é-isso-em-palavras-simples)
+- [Instalar sem o demo.sh](#instalar-sem-o-demosh)
 - [Glossário](#glossário)
 - [Como o código está organizado](#como-o-código-está-organizado)
 - [Como contribuir](#como-contribuir) · [Licença](#licença) · [Créditos](#créditos)
+
+---
+
+## Como dirigir o trator
+
+Clique na janela do simulador antes, para o teclado ir para ela.
+
+| O que fazer | Tecla | Na tela |
+|---|---|---|
+| acelerar | **W** ou ↑ | — |
+| frear | **S**, ↓ ou espaço | — |
+| virar o volante | **A** / **D** ou ← / → | arraste o volante desenhado |
+| acelerador de mão (fica ligado sozinho) | **E** põe, **Q** tira | a alavanca "acelerador" |
+| frente / ré (com o trator parado) | **R** | botão F → R |
+| trocar a câmera (cabine, atrás, de cima) | **C** | botões no canto |
+
+---
+
+## Outras coisas para testar
+
+| Comando | O que faz |
+|---|---|
+| `./demo.sh status` | mostra o que está ligado. |
+| `./demo.sh testar` | roda todos os testes automáticos (leva uns 3 minutos e termina com `tudo certo`). |
+| `./demo.sh rede` | abre um terminal "dentro" da rede da demo; lá, `candump vcan0` mostra as mensagens passando. |
+
+Os registros de cada programa ficam na pasta `.demo/` (por exemplo, `.demo/cabine.log`).
+
+---
+
+## Se der errado
+
+| O que aconteceu | O que fazer |
+|---|---|
+| `./demo.sh: Permissão negada` | Rode `chmod +x demo.sh scripts/*.sh` e tente de novo. |
+| `falta o cmake` (ou `git`, `pkg-config`) | Rode `./demo.sh instalar`. |
+| `falta o Flutter` / `flutter: command not found` | Rode `./demo.sh instalar`. O comando `flutter` solto só funciona num terminal aberto depois da instalação; o `./demo.sh` funciona sempre. |
+| `iniciar` pediu a senha | Normal no Ubuntu 24.04: ele não deixa criar a rede virtual sem senha, e o `./demo.sh` cria com `sudo`. |
+| `Module vcan not found` (comum no WSL) | O seu Linux não tem a rede CAN virtual. No Ubuntu: `sudo apt install linux-modules-extra-$(uname -r)`. No WSL, é preciso um kernel com `vcan` ([detalhes na documentação](https://jmfdev6.github.io/isobus_flutter/problemas/)). |
+| `a plantadeira não conectou ao TC` | Rode `./demo.sh parar` e `./demo.sh iniciar` de novo. Se repetir, veja o fim de `.demo/cabine.log`. |
+| A tela da plantadeira ficou estranha (switches não mudam) | `./demo.sh parar` e `./demo.sh iniciar`. A cabine e a plantadeira precisam ligar juntas, nessa ordem. |
+| O trator não anda | Clique na janela do simulador e aperte **W** (ou **E**, o acelerador de mão). |
+| O 3D aparece em branco | Confira se está usando o Flutter do projeto: `./demo.sh preparar` de novo. |
+| Quero plantar o campo de novo do zero | `./demo.sh iniciar` de novo (no simulador, o botão **replantar** limpa só o chão dele). |
+
+Não resolveu? Abra uma [issue](https://github.com/jmfdev6/isobus_flutter/issues) contando o que fez e colando a mensagem de erro. A [lista completa de problemas](https://jmfdev6.github.io/isobus_flutter/problemas/) está na documentação.
 
 ---
 
@@ -53,152 +137,18 @@ A cabine então faz o que um monitor agrícola de verdade faz: mostra a tela da 
 - 🌱 **O Task Controller trabalhando**: a taxa muda sozinha conforme a zona do campo (TC-GEO) e as seções cortam na cabeceira e onde já foi plantado (TC-SEC).
 - 🚜 **O simulador**: você dirige o trator e planta o campo, vendo a semente cair no chão em 3D.
 
----
-
-## Do que você precisa
-
-| Item | Detalhe |
-|---|---|
-| **Computador com Linux** | Ubuntu 22.04 ou mais novo (ou Debian). É o Linux que tem a rede CAN virtual. |
-| **Windows?** | Use o [WSL2](https://learn.microsoft.com/pt-br/windows/wsl/install) com Ubuntu. Funciona, mas é mais chato (veja [Se der errado](#se-der-errado)). |
-| **Mac?** | Não funciona: o macOS não tem rede CAN virtual. |
-| **Espaço em disco** | uns 10 GB (o Flutter e a compilação ocupam bastante). |
-| **Internet** | só na primeira vez, para baixar tudo. |
-| **Tempo** | uns 30 minutos na primeira vez (a maior parte é esperar compilar). |
-
-Você **não** precisa saber programar para rodar a demo. Basta copiar e colar os comandos abaixo, um de cada vez.
 
 ---
 
-## Instalação, passo a passo
+## Instalar sem o demo.sh
 
-### Passo 1: abra um terminal
+O `./demo.sh instalar` faz isto, na ordem. Se preferir fazer à mão (ou não usa Ubuntu):
 
-O terminal é a janela onde você digita comandos. No Ubuntu, aperte **Ctrl + Alt + T**.
+1. Programas do sistema: `sudo apt install -y git curl build-essential cmake ninja-build pkg-config libgtk-3-dev can-utils`
+2. O Flutter **3.47.9**: pelo [mise](https://mise.jdx.dev) (`curl https://mise.run | sh`; o `mise.toml` do projeto escolhe a versão) ou instalado do jeito tradicional.
+3. Compilar tudo: `./demo.sh preparar`.
 
-> 💡 Para colar um comando no terminal, use **Ctrl + Shift + V** (não é só Ctrl + V).
-
-### Passo 2: instale os programas do sistema
-
-Cole o comando abaixo e aperte Enter. Ele vai pedir a **sua senha** (ao digitar, nada aparece na tela, é normal).
-
-```bash
-sudo apt update && sudo apt install -y git curl build-essential cmake ninja-build pkg-config libgtk-3-dev can-utils
-```
-
-✅ **Deu certo se** o terminal terminar sem a palavra `E:` (de erro) nas últimas linhas.
-
-### Passo 3: instale o mise (ele baixa o Flutter certo para você)
-
-O projeto precisa de uma versão específica do Flutter (3.47.9). O **mise** cuida disso sozinho. Cole uma linha de cada vez:
-
-```bash
-curl https://mise.run | sh
-echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
-```
-
-Agora **feche o terminal e abra outro** (Ctrl + Alt + T), para ele enxergar o mise.
-
-✅ **Deu certo se** `mise --version` mostrar um número de versão.
-
-> Já tem o Flutter 3.47.9 instalado do jeito tradicional? Pode pular este passo.
-
-### Passo 4: baixe o projeto
-
-```bash
-git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
-cd isobus_flutter
-```
-
-✅ **Deu certo se** o comando `ls` mostrar arquivos como `demo.sh` e `README.md`.
-
-### Passo 5: prepare tudo (um comando só)
-
-```bash
-./demo.sh preparar
-```
-
-Este comando baixa o Flutter certo e compila as três partes: a parte em C++, que conversa com a rede, e os dois apps. **Demora** (de 10 a 20 minutos na primeira vez). Vá tomar um café ☕.
-
-✅ **Deu certo se** a última linha for: `pronto. Agora: ./demo.sh iniciar`
-
-### Passo 6: ligue a demo
-
-```bash
-./demo.sh iniciar
-```
-
-Este comando cria a rede CAN virtual e liga a cabine, a plantadeira e o simulador, nessa ordem. Não precisa de senha.
-
-✅ **Deu certo se** abrirem **duas janelas**: a **"Cabine ISOBUS"** (com a tela da plantadeira, a *Seeder Example*) e o **"Simulador do trator"** (com o trator em 3D). As duas janelas abrem uma em cima da outra: arraste uma para o lado.
-
-> A primeira janela pode demorar uns 10 segundos para mostrar a tela da plantadeira. A plantadeira espera a cabine "se apresentar" na rede antes de mandar a tela.
-
-### Passo 7: dirija!
-
-Clique na janela do **simulador** e aperte **W** para acelerar. Use **A** e **D** para virar. Veja na cabine o mapa sendo pintado e os funis da plantadeira ligando e desligando sozinhos. Mais comandos na [próxima seção](#como-dirigir-o-trator).
-
-### Passo 8: desligue
-
-Quando terminar, volte ao terminal e digite:
-
-```bash
-./demo.sh parar
-```
-
-Na próxima vez, basta entrar na pasta e iniciar (os passos 1 a 5 são só na primeira vez):
-
-```bash
-cd isobus_flutter
-./demo.sh iniciar
-```
-
----
-
-## Como dirigir o trator
-
-Clique na janela do simulador antes, para o teclado ir para ela.
-
-| O que fazer | Tecla | Na tela |
-|---|---|---|
-| acelerar | **W** ou ↑ | — |
-| frear | **S**, ↓ ou espaço | — |
-| virar o volante | **A** / **D** ou ← / → | arraste o volante desenhado |
-| acelerador de mão (fica ligado sozinho) | **E** põe, **Q** tira | a alavanca "acelerador" |
-| frente / ré (com o trator parado) | **R** | botão F → R |
-| trocar a câmera (cabine, atrás, de cima) | **C** | botões no canto |
-
----
-
-## Outras coisas para testar
-
-| Comando | O que faz |
-|---|---|
-| `./demo.sh iniciar --automatico` | ninguém dirige: o trator anda sozinho e você só assiste. Bom para deixar rodando num telão. |
-| `./demo.sh status` | mostra o que está ligado. |
-| `./demo.sh testar` | roda todos os testes automáticos (leva uns 3 minutos e termina com `tudo certo`). |
-| `./demo.sh rede` | abre um terminal "dentro" da rede da demo; lá, `candump vcan0` mostra as mensagens passando. |
-
-Os registros de cada programa ficam na pasta `.demo/` (por exemplo, `.demo/cabine.log`).
-
----
-
-## Se der errado
-
-| O que aconteceu | O que fazer |
-|---|---|
-| `./demo.sh: Permissão negada` | Rode `chmod +x demo.sh scripts/*.sh` e tente de novo. |
-| `falta o cmake` (ou `git`, `pkg-config`) | Faltou o [passo 2](#passo-2-instale-os-programas-do-sistema). |
-| `falta o Flutter` / `flutter: command not found` | Faltou o [passo 3](#passo-3-instale-o-mise-ele-baixa-o-flutter-certo-para-você), ou você não abriu um terminal novo depois dele. |
-| `não deu para criar a rede` + "AppArmor" | O Ubuntu 24.04 bloqueia a rede sem senha. Rode o comando que a mensagem sugere (`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`) ou crie a rede com senha: `./scripts/setup_vcan.sh`. |
-| `Module vcan not found` (comum no WSL) | O seu Linux não tem a rede CAN virtual. No Ubuntu: `sudo apt install linux-modules-extra-$(uname -r)`. No WSL, é preciso um kernel com `vcan` ([detalhes na documentação](https://jmfdev6.github.io/isobus_flutter/problemas/)). |
-| `a plantadeira não conectou ao TC` | Rode `./demo.sh parar` e `./demo.sh iniciar` de novo. Se repetir, veja o fim de `.demo/cabine.log`. |
-| A tela da plantadeira ficou estranha (switches não mudam) | `./demo.sh parar` e `./demo.sh iniciar`. A cabine e a plantadeira precisam ligar juntas, nessa ordem. |
-| O trator não anda | Clique na janela do simulador e aperte **W** (ou **E**, o acelerador de mão). |
-| O 3D aparece em branco | Confira se está usando o Flutter do projeto: `./demo.sh preparar` de novo. |
-| Quero plantar o campo de novo do zero | `./demo.sh iniciar` de novo (no simulador, o botão **replantar** limpa só o chão dele). |
-
-Não resolveu? Abra uma [issue](https://github.com/jmfdev6/isobus_flutter/issues) contando o que fez e colando a mensagem de erro. A [lista completa de problemas](https://jmfdev6.github.io/isobus_flutter/problemas/) está na documentação.
+O passo a passo de cada parte, sem script nenhum, está no [roteiro da palestra](https://jmfdev6.github.io/isobus_flutter/palestra/).
 
 ---
 

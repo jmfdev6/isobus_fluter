@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # demo.sh — a demo inteira com um comando
 #
-#   ./demo.sh preparar            baixa o que falta (submódulo, pacotes) e compila tudo
+#   ./demo.sh instalar            primeira vez: instala os programas (pede a senha) e compila tudo
 #   ./demo.sh iniciar [opções]    sobe a rede CAN, a cabine, a plantadeira e o simulador
+#   ./demo.sh preparar            só recompila (o instalar já faz isso)
 #   ./demo.sh parar               desliga tudo
 #   ./demo.sh status              o que está rodando
 #   ./demo.sh testar              as verificações e os testes com a rede CAN
@@ -12,8 +13,8 @@
 #   --automatico      sem motorista: o ./build/trator anda sozinho e o simulador só assiste
 #   o resto vai para o simulador
 #
-# A rede: usa a vcan0 se ela existir (./scripts/setup_vcan.sh, com sudo); senão cria uma
-# "bolha" só desta demo (sem sudo, veja scripts/bolha.sh).
+# A rede: usa a vcan0 se ela existir; senão cria uma "bolha" só desta demo (sem senha,
+# veja scripts/bolha.sh); se o sistema não deixar, cria a vcan0 pedindo a senha.
 set -euo pipefail
 cd "$(dirname "$0")"
 RAIZ=$PWD
@@ -27,26 +28,61 @@ erro() {
   exit 1
 }
 
+# o mise: no PATH, ou recém-instalado em ~/.local/bin (antes de abrir outro terminal)
+MISE=$(command -v mise 2>/dev/null || true)
+[[ -z "$MISE" && -x "$HOME/.local/bin/mise" ]] && MISE=$HOME/.local/bin/mise
+
 # o Flutter do mise.toml (3.47.9), se o mise estiver instalado; senão, o do PATH
 flutter_() {
-  if command -v mise >/dev/null 2>&1; then mise exec -- flutter "$@"; else flutter "$@"; fi
+  if [[ -n "$MISE" ]]; then "$MISE" exec -- flutter "$@"; else flutter "$@"; fi
 }
 dart_() {
-  if command -v mise >/dev/null 2>&1; then mise exec -- dart "$@"; else dart "$@"; fi
+  if [[ -n "$MISE" ]]; then "$MISE" exec -- dart "$@"; else dart "$@"; fi
+}
+
+# GNOME novo (Ubuntu 25.04+) tirou a chave "antialiasing" que o GTK3 lê no Wayland, e
+# os apps Flutter fecham ao abrir. Pelo XWayland (GDK_BACKEND=x11) eles funcionam.
+if [[ -n "${WAYLAND_DISPLAY:-}" && -z "${GDK_BACKEND:-}" ]] &&
+  gsettings list-keys org.gnome.settings-daemon.plugins.xsettings >/dev/null 2>&1 &&
+  ! gsettings list-keys org.gnome.settings-daemon.plugins.xsettings | grep -qx antialiasing; then
+  export GDK_BACKEND=x11
+fi
+
+PACOTES="git curl build-essential cmake ninja-build pkg-config libgtk-3-dev can-utils"
+
+# Primeira vez: os programas do sistema, o mise (que baixa o Flutter certo) e a compilação
+instalar() {
+  [[ "$(uname)" == Linux ]] || erro "a demo precisa de Linux (SocketCAN)"
+  if command -v apt-get >/dev/null; then
+    azul "programas do sistema (vai pedir a sua senha; ao digitar, nada aparece)..."
+    sudo apt-get update
+    # shellcheck disable=SC2086
+    sudo apt-get install -y $PACOTES
+  else
+    azul "sem apt: instale você mesmo o equivalente a: $PACOTES"
+  fi
+  if [[ -z "$MISE" ]] && ! command -v flutter >/dev/null; then
+    azul "mise (ele baixa o Flutter 3.47.9 só para este projeto)..."
+    curl -fsSL https://mise.run | sh
+    MISE=$HOME/.local/bin/mise
+    grep -q 'mise activate' "$HOME/.bashrc" 2>/dev/null ||
+      echo 'eval "$(~/.local/bin/mise activate bash)"' >>"$HOME/.bashrc"
+  fi
+  preparar
 }
 
 preparar() {
   [[ "$(uname)" == Linux ]] || erro "a demo precisa de Linux (SocketCAN)"
   for c in cmake git pkg-config; do
-    command -v "$c" >/dev/null || erro "falta o $c (veja os pré-requisitos no README)"
+    command -v "$c" >/dev/null || erro "falta o $c: rode ./demo.sh instalar"
   done
-  command -v flutter >/dev/null || command -v mise >/dev/null ||
-    erro "falta o Flutter: instale o mise (https://mise.jdx.dev) ou o Flutter 3.47.9"
-  if command -v mise >/dev/null 2>&1; then
+  command -v flutter >/dev/null || [[ -n "$MISE" ]] ||
+    erro "falta o Flutter: rode ./demo.sh instalar"
+  if [[ -n "$MISE" ]]; then
     # o mise.toml fixa o Flutter 3.47.9: confia neste projeto e baixa a versão, se faltar
-    mise trust --quiet "$RAIZ/mise.toml" >/dev/null 2>&1 || true
-    azul "Flutter do mise.toml..."
-    mise install
+    "$MISE" trust --quiet "$RAIZ/mise.toml" >/dev/null 2>&1 || true
+    azul "Flutter do mise.toml (na primeira vez, baixa ~1 GB)..."
+    "$MISE" install
   fi
   if [[ ! -f third_party/AgIsoStack-plus-plus/CMakeLists.txt ]]; then
     azul "baixando a AgIsoStack++ (submódulo)..."
@@ -66,16 +102,27 @@ preparar() {
   azul "pronto. Agora: ./demo.sh iniciar"
 }
 
+# Ao terminar, diz como continuar (o PATH só enxerga o mise num terminal novo)
+dica_terminal_novo() {
+  command -v mise >/dev/null || [[ -z "$MISE" ]] ||
+    echo "  (os comandos flutter e mise valem nos próximos terminais; o ./demo.sh já funciona neste)"
+}
+
 # A rede da demo: a vcan0 deste computador, ou a bolha (sem sudo)
 PREFIXO=()
 abrir_rede() {
   if ip link show vcan0 >/dev/null 2>&1; then
     PREFIXO=()
     echo "vcan0" >"$DEMO/rede"
-  else
-    ./scripts/bolha.sh criar >/dev/null || erro "não deu para criar a rede (veja 'Se der errado' no README)"
+  elif ./scripts/bolha.sh criar >/dev/null 2>&1; then
     PREFIXO=("$RAIZ/scripts/bolha.sh" entrar)
     echo "bolha" >"$DEMO/rede"
+  else
+    # Ubuntu 24.04+ bloqueia a bolha sem senha: cria a vcan0 de verdade, com sudo
+    azul "este Linux não deixa criar a rede sem senha: criando a vcan0 (pede a sua senha)..."
+    ./scripts/setup_vcan.sh >/dev/null || erro "não deu para criar a rede CAN (veja 'Se der errado' no README)"
+    PREFIXO=()
+    echo "vcan0" >"$DEMO/rede"
   fi
 }
 
@@ -183,6 +230,10 @@ rede() {
 }
 
 case "${1:-}" in
+  instalar)
+    instalar
+    dica_terminal_novo
+    ;;
   preparar) preparar ;;
   iniciar)
     shift
@@ -196,7 +247,7 @@ case "${1:-}" in
     ;;
   rede) rede ;;
   *)
-    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,/^set -euo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac

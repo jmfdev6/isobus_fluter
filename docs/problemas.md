@@ -16,7 +16,7 @@
 |---|---|
 | `agiso_start falhou: -1` / `não consegui abrir vcan0` | a `vcan0` não existe **nesta rede**: `./scripts/setup_vcan.sh`, ou rode o programa dentro da bolha |
 | `modprobe: FATAL: Module vcan not found` | kernel sem `vcan`: `sudo apt install linux-modules-extra-$(uname -r)` |
-| bolha: "uid_map: Operação não permitida" / AppArmor | Ubuntu 24.04+: `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`, ou use `setup_vcan.sh` |
+| bolha: "uid_map: Operação não permitida" / AppArmor | Ubuntu 24.04+: o `./demo.sh iniciar` já cai para a `vcan0` com senha. À mão: `./scripts/setup_vcan.sh`, ou libere a bolha com `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` |
 | WSL2 sem `vcan` | o kernel padrão do WSL não traz o módulo; é preciso compilar um kernel com `CONFIG_CAN_VCAN` e apontar o `.wslconfig` para ele |
 | a rotação não aparece | o `send_rpm.sh` e o app precisam estar na mesma rede: os dois fora ou os dois dentro da bolha |
 | `cansend: command not found` | `sudo apt install can-utils` |
