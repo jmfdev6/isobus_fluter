@@ -6,7 +6,7 @@
 
 **O computador de bordo de um trator, feito em Flutter, rodando no seu notebook. Não precisa de trator nenhum.**
 
-Este projeto foi apresentado ao vivo no **DevFest Cerrado Nortão 2026**. Ele é aberto (open source): qualquer pessoa pode baixar, rodar, estudar e melhorar.
+Este projeto vai ser apresentado ao vivo no **DevFest Cerrado Nortão 2026**. Ele é aberto (open source): qualquer pessoa pode baixar, rodar, estudar e melhorar.
 
 ![A cabine ISOBUS: a tela da plantadeira, com a seção 6 cortada pelo TC na sobreposição](docs/imagens/cabine.png)
 
@@ -191,7 +191,7 @@ ferramentas/       os scripts que geram os modelos 3D (e o original CC0 do trato
 demo.sh            prepara, liga, desliga e testa tudo
 ```
 
-Quer entender como as peças conversam? Comece pela [arquitetura](https://jmfdev6.github.io/isobus_fluter/arquitetura/). Para refazer a palestra passo a passo, sem o `demo.sh`, siga o [roteiro da palestra](https://jmfdev6.github.io/isobus_fluter/palestra/).
+Quer entender como as peças conversam? Comece pela [arquitetura](https://jmfdev6.github.io/isobus_fluter/arquitetura/). Para seguir a palestra passo a passo, sem o `demo.sh`, siga o [roteiro da palestra](https://jmfdev6.github.io/isobus_fluter/palestra/).
 
 ---
 

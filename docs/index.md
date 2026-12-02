@@ -1,6 +1,6 @@
 # Cabine ISOBUS em Flutter
 
-Documentação técnica do projeto apresentado no **DevFest Cerrado Nortão 2026**: um app **Flutter** para Linux que entra na rede de um trator (**ISOBUS / J1939 sobre CAN**) usando a pilha C++ [AgIsoStack++](https://github.com/Open-Agriculture/AgIsoStack-plus-plus) por **Dart FFI**, com um simulador 3D do trator e da plantadeira.
+Documentação técnica do projeto que vai ser apresentado no **DevFest Cerrado Nortão 2026**: um app **Flutter** para Linux que entra na rede de um trator (**ISOBUS / J1939 sobre CAN**) usando a pilha C++ [AgIsoStack++](https://github.com/Open-Agriculture/AgIsoStack-plus-plus) por **Dart FFI**, com um simulador 3D do trator e da plantadeira.
 
 ## Rodar a demo
 
