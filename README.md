@@ -12,7 +12,7 @@ Este projeto vai ser apresentado ao vivo no **DevFest Cerrado Nortão 2026**. El
 
 A cabine (a tela do trator). O Task Controller manda a taxa da zona (16 mil/ha) e corta a seção 6, que passaria sobre o que já foi plantado. A tela no meio ("Seeder Example") é a do [`seeder_example`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/main/examples/seeder_example) da AgIsoStack++: o implemento a manda pela rede e a cabine desenha.
 
-> 📘 **Quer os detalhes técnicos?** A documentação completa (arquitetura, mensagens CAN, algoritmos) está em **<https://jmfdev6.github.io/isobus_fluter/>**. Este README é o guia para começar.
+> 📘 **Quer fazer cada parte à mão?** O [passo a passo na documentação](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/) vai do Linux limpo até os apps Flutter conversando na `vcan0`.
 
 ---
 
@@ -104,14 +104,14 @@ Os registros de cada programa ficam na pasta `.demo/` (por exemplo, `.demo/cabin
 | `falta o cmake` (ou `git`, `pkg-config`) | Rode `./demo.sh instalar`. |
 | `falta o Flutter` / `flutter: command not found` | Rode `./demo.sh instalar`. O comando `flutter` solto só funciona num terminal aberto depois da instalação; o `./demo.sh` funciona sempre. |
 | `iniciar` pediu a senha | Normal no Ubuntu 24.04: ele não deixa criar a rede virtual sem senha, e o `./demo.sh` cria com `sudo`. |
-| `Module vcan not found` (comum no WSL) | O seu Linux não tem a rede CAN virtual. No Ubuntu: `sudo apt install linux-modules-extra-$(uname -r)`. No WSL, é preciso um kernel com `vcan` ([detalhes na documentação](https://jmfdev6.github.io/isobus_fluter/problemas/)). |
+| `Module vcan not found` (comum no WSL) | O seu Linux não tem a rede CAN virtual. No Ubuntu: `sudo apt install linux-modules-extra-$(uname -r)`. No WSL, é preciso um kernel com `vcan`. |
 | `a plantadeira não conectou ao TC` | Rode `./demo.sh parar` e `./demo.sh iniciar` de novo. Se repetir, veja o fim de `.demo/cabine.log`. |
 | A tela da plantadeira ficou estranha (switches não mudam) | `./demo.sh parar` e `./demo.sh iniciar`. A cabine e a plantadeira precisam ligar juntas, nessa ordem. |
 | O trator não anda | Clique na janela do simulador e aperte **W** (ou **E**, o acelerador de mão). |
 | O 3D aparece em branco | Confira se está usando o Flutter do projeto: `./demo.sh preparar` de novo. |
 | Quero plantar o campo de novo do zero | `./demo.sh iniciar` de novo (no simulador, o botão **replantar** limpa só o chão dele). |
 
-Não resolveu? Abra uma [issue](https://github.com/jmfdev6/isobus_fluter/issues) contando o que fez e colando a mensagem de erro. A [lista completa de problemas](https://jmfdev6.github.io/isobus_fluter/problemas/) está na documentação.
+Não resolveu? Abra uma [issue](https://github.com/jmfdev6/isobus_fluter/issues) contando o que fez e colando a mensagem de erro. Mais soluções em [Se der errado](https://jmfdev6.github.io/isobus_fluter/problemas/).
 
 ---
 
@@ -148,7 +148,7 @@ O `./demo.sh instalar` faz isto, na ordem. Se preferir fazer à mão (ou não us
 2. O Flutter **3.47.9**: pelo [mise](https://mise.jdx.dev) (`curl https://mise.run | sh`; o `mise.toml` do projeto escolhe a versão) ou instalado do jeito tradicional.
 3. Compilar tudo: `./demo.sh preparar`.
 
-O passo a passo de cada parte, sem script nenhum, está no [roteiro da palestra](https://jmfdev6.github.io/isobus_fluter/palestra/).
+Para fazer cada parte à mão, sem o `demo.sh`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/).
 
 ---
 
@@ -191,7 +191,7 @@ ferramentas/       os scripts que geram os modelos 3D (e o original CC0 do trato
 demo.sh            prepara, liga, desliga e testa tudo
 ```
 
-Quer entender como as peças conversam? Comece pela [arquitetura](https://jmfdev6.github.io/isobus_fluter/arquitetura/). Para seguir a palestra passo a passo, sem o `demo.sh`, siga o [roteiro da palestra](https://jmfdev6.github.io/isobus_fluter/palestra/).
+Para rodar cada parte à mão e ver as mensagens na `vcan0`, siga o [passo a passo](https://jmfdev6.github.io/isobus_fluter/passo-a-passo/).
 
 ---
 

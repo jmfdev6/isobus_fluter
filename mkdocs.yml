@@ -1,5 +1,5 @@
 site_name: Cabine ISOBUS em Flutter
-site_description: Documentação técnica da cabine ISOBUS em Flutter (Dart FFI + AgIsoStack++) da demo do DevFest Cerrado Nortão 2026
+site_description: Como rodar a cabine ISOBUS em Flutter (Dart FFI + AgIsoStack++) numa rede CAN virtual
 site_url: https://jmfdev6.github.io/isobus_fluter/
 repo_url: https://github.com/jmfdev6/isobus_fluter
 repo_name: jmfdev6/isobus_fluter
@@ -28,7 +28,6 @@ theme:
         icon: material/weather-sunny
         name: Modo claro
   features:
-    - navigation.sections
     - navigation.top
     - navigation.footer
     - navigation.indexes
@@ -58,28 +57,9 @@ markdown_extensions:
 
 nav:
   - Início: index.md
-  - Começar:
-      - Instalação: instalacao.md
-      - demo.sh e testes: demo.md
-      - Roteiro da palestra: palestra.md
-  - Arquitetura:
-      - Visão geral: arquitetura.md
-      - Ponte C e Dart FFI: ponte.md
-      - Rede CAN e mensagens: rede-can.md
-  - ISOBUS:
-      - Terminal Virtual (VT): vt.md
-      - Task Controller (TC): tc.md
-  - Agricultura de precisão:
-      - Talhão: talhao.md
-      - Mapa de cobertura: mapa-aplicacao.md
-  - Apps:
-      - Simulador e física: simulador.md
-      - 3D com flutter_scene: 3d.md
-  - Referência:
-      - Problemas comuns: problemas.md
-      - Glossário: glossario.md
-      - Contribuir: contribuir.md
-      - Créditos e origem: creditos.md
+  - Passo a passo: passo-a-passo.md
+  - Se der errado: problemas.md
+  - Créditos e origem: creditos.md
 
 validation:
   anchors: warn

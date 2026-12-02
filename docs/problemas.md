@@ -1,42 +1,19 @@
-# Problemas comuns
+# Se der errado
 
-## Instalação e compilação
-
-| Sintoma | Causa e solução |
+| O que aparece | O que fazer |
 |---|---|
-| `falta o cmake` / `git` / `pkg-config` | `sudo apt install cmake git pkg-config` |
-| `flutter: command not found` ou versão errada | instale o mise e rode `mise install` na pasta do projeto; o `mise.toml` fixa o 3.47.9 |
-| `third_party/AgIsoStack-plus-plus` vazio / erro no CMake | `git submodule update --init --recursive` |
-| `flutter build` reclama de GTK / CMake | `sudo apt install libgtk-3-dev ninja-build pkg-config` e confira `flutter doctor` |
-| `não achei a libagiso.so` | `./demo.sh preparar` (ou `cmake --build build`). Os apps procuram `build/libagiso.so` subindo da pasta atual e da do executável; para outro lugar, `AGISO_LIB=/caminho/libagiso.so` |
+| `flutter: command not found` | Feche e abra o terminal (passo 2). Na pasta do projeto, rode `mise install`. |
+| A pasta `third_party/AgIsoStack-plus-plus` está vazia, ou o `cmake` dá erro | `git submodule update --init --recursive` |
+| O `flutter build` reclama de GTK | `sudo apt install libgtk-3-dev ninja-build pkg-config` |
+| `não achei a libagiso.so` | Faltou o passo 4. Rode os apps a partir da pasta do projeto. |
+| `modprobe: FATAL: Module vcan not found` | `sudo apt install linux-modules-extra-$(uname -r)` e rode `./scripts/setup_vcan.sh` de novo. No WSL2, o kernel padrão não tem `vcan`. |
+| `não consegui abrir vcan0` / `agiso_start falhou` | A rede não existe: rode `./scripts/setup_vcan.sh` (some ao reiniciar o computador). |
+| O app Flutter fecha logo ao abrir (Ubuntu 25.04+ com Wayland) | Abra com `GDK_BACKEND=x11` na frente do comando. O `./demo.sh` já faz isso sozinho. |
+| `Failed to load object pool from BasePool.iop` | Rode a plantadeira de dentro de `build/`: `cd build && ./seeder --interface vcan0` |
+| A tela da plantadeira não aparece ou fica travada | Abra a cabine primeiro e depois a plantadeira. Fechou a cabine? Reinicie a plantadeira também. |
+| Alarme "Machine Speed Not Detected" | Falta o trator: abra o simulador e acelere (passo 9). |
+| O trator não anda | Clique na janela do simulador e segure **W**. |
+| Dois tratores, o 3D pulando | Rode só um: o simulador dirigível **ou** o `./build/trator`. |
+| `candump: command not found` | `sudo apt install can-utils` |
 
-## Rede CAN
-
-| Sintoma | Causa e solução |
-|---|---|
-| `agiso_start falhou: -1` / `não consegui abrir vcan0` | a `vcan0` não existe **nesta rede**: `./scripts/setup_vcan.sh`, ou rode o programa dentro da bolha |
-| `modprobe: FATAL: Module vcan not found` | kernel sem `vcan`: `sudo apt install linux-modules-extra-$(uname -r)` |
-| bolha: "uid_map: Operação não permitida" / AppArmor | Ubuntu 24.04+: o `./demo.sh iniciar` já cai para a `vcan0` com senha. À mão: `./scripts/setup_vcan.sh`, ou libere a bolha com `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0` |
-| WSL2 sem `vcan` | o kernel padrão do WSL não traz o módulo; é preciso compilar um kernel com `CONFIG_CAN_VCAN` e apontar o `.wslconfig` para ele |
-| a rotação não aparece | o `send_rpm.sh` e o app precisam estar na mesma rede: os dois fora ou os dois dentro da bolha |
-| `cansend: command not found` | `sudo apt install can-utils` |
-
-## Plantadeira, VT e TC
-
-| Sintoma | Causa e solução |
-|---|---|
-| `Failed to load object pool from BasePool.iop` | rode o `./seeder` de dentro de `build/` |
-| alarme "Machine Speed Not Detected" | falta velocidade: `./scripts/send_velocidade.sh 8`, o trator ou o simulador na mesma rede |
-| tela do VT dessincronizada (switches não mudam, cores das seções erradas, velocidade parada) | a cabine reiniciou com a plantadeira rodando. **Reinicie a plantadeira sempre que reiniciar a cabine** (inclusive depois do `teste_tc.sh`). `./demo.sh iniciar` já faz isso. |
-| switches e funis com estados diferentes | recompile (`cmake --build build`) e reinicie o `./seeder`: a cópia em `nativo/plantadeira/` faz o switch acompanhar a seção |
-| `a plantadeira não conectou ao TC` (demo.sh) | veja `.demo/cabine.log` e `.demo/plantadeira.log`; normalmente basta `./demo.sh parar && ./demo.sh iniciar` |
-| as seções não ligam | tudo já foi plantado: reinicie a demo para replantar |
-
-## Simulador e 3D
-
-| Sintoma | Causa e solução |
-|---|---|
-| "3D indisponível" ou simulador em branco | o Flutter GPU não ligou: confira `fl_dart_project_set_enable_flutter_gpu` no runner e o Flutter ≥ 3.47.1; teste com `flutter run -d linux --enable-flutter-gpu` |
-| o trator não anda | clique na janela do simulador (foco do teclado) e acelere: W, ou E (acelerador de mão) |
-| "GPS: aguardando o trator" (`--ouvinte`) | o `./build/trator` não está rodando, ou está em outra rede |
-| dois tratores (o 3D pula, o GPS salta) | simulador dirigível e `./build/trator` juntos: use um só |
+Não resolveu? Abra uma [issue](https://github.com/jmfdev6/isobus_fluter/issues) contando o passo em que parou e colando a mensagem de erro.
