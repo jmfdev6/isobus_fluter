@@ -1,0 +1,20 @@
+build/
+.dart_tool/
+.packages
+pubspec_overrides.yaml
+.idea/
+*.iml
+.vscode/
+
+# a demo (./demo.sh): registros e processos
+.demo/
+
+# a cabine só roda no Linux (SocketCAN): as outras plataformas que o
+# `flutter create` gerou não entram no repositório
+apps/cabine/android/
+apps/cabine/ios/
+apps/cabine/macos/
+apps/cabine/web/
+apps/cabine/windows/
+apps/cabine/README.md
+site/

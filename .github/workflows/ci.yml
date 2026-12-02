@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+      # o mesmo caminho de quem clona o projeto: compila o C++, o pacote e os dois apps
+      - name: ./demo.sh preparar
+        run: ./demo.sh preparar
+      - name: Análise
+        run: |
+          (cd pacotes/agiso && dart analyze)
+          for d in pacotes/cena apps/cabine apps/simulador; do (cd $d && flutter pub get && flutter analyze); done
+      # as verificações que não precisam da rede CAN (a vcan não existe nas máquinas do CI)
+      - name: Física
+        run: cd apps/simulador && dart --enable-asserts lib/fisica.dart
