@@ -8,8 +8,8 @@ O caminho da apresentação, **sem o `demo.sh`**: cada etapa acrescenta uma peç
 ## 1. Baixar e compilar
 
 ```bash
-git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
-cd isobus_flutter
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_fluter.git
+cd isobus_fluter
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ls build/libagiso.so build/teste build/seeder build/trator

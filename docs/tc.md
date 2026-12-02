@@ -1,6 +1,6 @@
 # Task Controller (TC)
 
-O TC (ISO 11783-10) é o "gerente de tarefas": descobre o que o implemento sabe fazer, acompanha os valores dele e manda *setpoints*. A cabine é o TC *server* ([`nativo/ponte/tc.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/tc.cpp)); a plantadeira é o TC *client*.
+O TC (ISO 11783-10) é o "gerente de tarefas": descobre o que o implemento sabe fazer, acompanha os valores dele e manda *setpoints*. A cabine é o TC *server* ([`nativo/ponte/tc.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/tc.cpp)); a plantadeira é o TC *client*.
 
 !!! info "Feito a partir do exemplo oficial"
     O `tc.cpp` parte do [`examples/task_controller_server/main.cpp`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/blob/main/examples/task_controller_server/main.cpp) da AgIsoStack++ (MIT). Ele mantém a classe `MyTCServer` com os mesmos métodos, na mesma ordem, e preenche só três: `store_device_descriptor_object_pool`, `activate_object_pool` e `on_value_command`. A plantadeira é o [`seeder_example`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/main/examples/seeder_example) da mesma biblioteca.
@@ -75,14 +75,14 @@ Exemplos com 6 seções (as 10 restantes em `11`):
 
 ### Switches × TC
 
-A plantadeira em [`nativo/plantadeira/`](https://github.com/jmfdev6/isobus_flutter/tree/main/nativo/plantadeira) é uma cópia do *seeder example* da AgIsoStack++ com duas mudanças:
+A plantadeira em [`nativo/plantadeira/`](https://github.com/jmfdev6/isobus_fluter/tree/main/nativo/plantadeira) é uma cópia do *seeder example* da AgIsoStack++ com duas mudanças:
 
 1. **os switches acompanham as seções:** no automático, uma ordem do TC também move o switch da tela, e o operador pode cortar uma seção pelo switch. Vale a última ordem (no exemplo original, os switches eram ignorados no automático);
 2. **consumo de semente:** o depósito (DDI 78) desce conforme `seções ligadas × largura × velocidade (0xFE49) × taxa`.
 
 ## TC automático (GEO + SEC)
 
-[`TcAutomatico`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/geo.dart), a cada evento `Gps`:
+[`TcAutomatico`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/geo.dart), a cada evento `Gps`:
 
 ```text
 1. p      = talhão.local(lat, lon)            // graus → metros (leste, norte)

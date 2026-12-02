@@ -1,6 +1,6 @@
 # Créditos e origem de cada parte
 
-Este projeto foi construído **sobre projetos de código aberto e normas públicas**. Esta página diz, arquivo por arquivo, de onde veio cada parte, qual é a licença e o que foi mudado. O mesmo texto está no [CREDITOS.md](https://github.com/jmfdev6/isobus_flutter/blob/main/CREDITOS.md) da raiz do repositório.
+Este projeto foi construído **sobre projetos de código aberto e normas públicas**. Esta página diz, arquivo por arquivo, de onde veio cada parte, qual é a licença e o que foi mudado. O mesmo texto está no [CREDITOS.md](https://github.com/jmfdev6/isobus_fluter/blob/main/CREDITOS.md) da raiz do repositório.
 
 Cada arquivo de código também traz no cabeçalho uma linha `BASE:` (o projeto do qual foi feito) ou `REFERÊNCIA:` (o que foi consultado).
 

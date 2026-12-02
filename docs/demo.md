@@ -1,6 +1,6 @@
 # demo.sh e testes
 
-O [`demo.sh`](https://github.com/jmfdev6/isobus_flutter/blob/main/demo.sh) é a porta de entrada: prepara, liga, desliga e testa.
+O [`demo.sh`](https://github.com/jmfdev6/isobus_fluter/blob/main/demo.sh) é a porta de entrada: prepara, liga, desliga e testa.
 
 | Comando | O que faz |
 |---|---|
@@ -77,9 +77,9 @@ DART| SEC seções pedidas ■■■■■□
 
 ## CI
 
-O [`ci.yml`](https://github.com/jmfdev6/isobus_flutter/blob/main/.github/workflows/ci.yml) roda em cada push e PR: checkout com submódulos, `ninja-build` e `libgtk-3-dev`, Flutter 3.47.9, `./demo.sh preparar`, `dart analyze` e `flutter analyze` nos três pacotes Flutter, e o autoteste de física. Os testes com a rede CAN ficam de fora: os *runners* do GitHub não têm `vcan`.
+O [`ci.yml`](https://github.com/jmfdev6/isobus_fluter/blob/main/.github/workflows/ci.yml) roda em cada push e PR: checkout com submódulos, `ninja-build` e `libgtk-3-dev`, Flutter 3.47.9, `./demo.sh preparar`, `dart analyze` e `flutter analyze` nos três pacotes Flutter, e o autoteste de física. Os testes com a rede CAN ficam de fora: os *runners* do GitHub não têm `vcan`.
 
-O site desta documentação é publicado pelo [`docs.yml`](https://github.com/jmfdev6/isobus_flutter/blob/main/.github/workflows/docs.yml) a cada push na `main` que mexa em `docs/` ou no `mkdocs.yml`. Para ver localmente:
+O site desta documentação é publicado pelo [`docs.yml`](https://github.com/jmfdev6/isobus_fluter/blob/main/.github/workflows/docs.yml) a cada push na `main` que mexa em `docs/` ou no `mkdocs.yml`. Para ver localmente:
 
 ```bash
 pip install mkdocs-material

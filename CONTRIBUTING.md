@@ -19,7 +19,7 @@ Abra uma [issue](../../issues) contando:
    cmake --build build   # se mexeu no C++
    ./demo.sh testar      # análise e todos os testes
    ```
-   Tem que terminar com `tudo certo`. Mexeu na documentação técnica (`docs/`)? Veja [como testar o site](https://jmfdev6.github.io/isobus_flutter/contribuir/).
+   Tem que terminar com `tudo certo`. Mexeu na documentação técnica (`docs/`)? Veja [como testar o site](https://jmfdev6.github.io/isobus_fluter/contribuir/).
 3. Faça commit com uma mensagem clara: `git commit -m "Explica o DDI no tc.cpp"`
 4. Abra um Pull Request explicando o que mudou e por quê.
 

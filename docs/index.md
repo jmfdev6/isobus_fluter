@@ -7,13 +7,13 @@ Documentação técnica do projeto apresentado no **DevFest Cerrado Nortão 2026
 Num Linux (Ubuntu 22.04+), quatro comandos:
 
 ```bash
-git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
-cd isobus_flutter
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_fluter.git
+cd isobus_fluter
 ./demo.sh instalar     # só na primeira vez: pede a senha, instala e compila (15-30 min)
 ./demo.sh iniciar      # abre a Cabine ISOBUS e o Simulador do trator
 ```
 
-Clique no simulador e aperte **W** para acelerar, **A**/**D** para virar. Mais detalhes e problemas comuns na [Instalação](instalacao.md) e no [README](https://github.com/jmfdev6/isobus_flutter#readme). O resto desta documentação é para quem quer **entender e modificar** o código.
+Clique no simulador e aperte **W** para acelerar, **A**/**D** para virar. Mais detalhes e problemas comuns na [Instalação](instalacao.md) e no [README](https://github.com/jmfdev6/isobus_fluter#readme). O resto desta documentação é para quem quer **entender e modificar** o código.
 
 ![Cabine ISOBUS: a tela do VT com a seção 6 cortada pelo TC-SEC](imagens/cabine.png)
 

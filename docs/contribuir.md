@@ -1,6 +1,6 @@
 # Contribuir
 
-Contribuições são bem-vindas, principalmente de quem está começando. As regras estão no [CONTRIBUTING.md](https://github.com/jmfdev6/isobus_flutter/blob/main/CONTRIBUTING.md) e no [Código de Conduta](https://github.com/jmfdev6/isobus_flutter/blob/main/CODE_OF_CONDUCT.md).
+Contribuições são bem-vindas, principalmente de quem está começando. As regras estão no [CONTRIBUTING.md](https://github.com/jmfdev6/isobus_fluter/blob/main/CONTRIBUTING.md) e no [Código de Conduta](https://github.com/jmfdev6/isobus_fluter/blob/main/CODE_OF_CONDUCT.md).
 
 ## Antes do pull request
 
@@ -28,7 +28,7 @@ Precisa terminar com `tudo certo`. O CI roda a análise e os autotestes que não
 
 ## Esta documentação
 
-Os arquivos estão em [`docs/`](https://github.com/jmfdev6/isobus_flutter/tree/main/docs) e a navegação no `mkdocs.yml`. Para ver localmente:
+Os arquivos estão em [`docs/`](https://github.com/jmfdev6/isobus_fluter/tree/main/docs) e a navegação no `mkdocs.yml`. Para ver localmente:
 
 ```bash
 pip install mkdocs-material

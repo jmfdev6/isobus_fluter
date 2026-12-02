@@ -3,8 +3,8 @@
 ## Jeito rápido
 
 ```bash
-git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
-cd isobus_flutter
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_fluter.git
+cd isobus_fluter
 ./demo.sh instalar     # só na primeira vez: pede a senha, instala e compila (15-30 min)
 ./demo.sh iniciar      # abre a Cabine ISOBUS e o Simulador do trator
 ```
@@ -19,7 +19,7 @@ O resto desta página explica o que o `instalar` faz, para quem quer instalar à
 |---|---|
 | Sistema | Linux com SocketCAN e o módulo `vcan` (Ubuntu 22.04+ e Debian testados). WSL2 funciona com um kernel que tenha `vcan`. macOS não tem SocketCAN. |
 | Compilador | GCC ou Clang com C++17, CMake ≥ 3.16; Ninja é opcional (mais rápido) |
-| Flutter | **3.47.9** (Dart 3.13.7), fixado no [`mise.toml`](https://github.com/jmfdev6/isobus_flutter/blob/main/mise.toml). O Flutter GPU exige 3.47.1 ou mais novo. |
+| Flutter | **3.47.9** (Dart 3.13.7), fixado no [`mise.toml`](https://github.com/jmfdev6/isobus_fluter/blob/main/mise.toml). O Flutter GPU exige 3.47.1 ou mais novo. |
 | GTK | `libgtk-3-dev` e `pkg-config` (o *embedder* Linux do Flutter) |
 | Opcional | `can-utils` (`candump`, `cansend`) |
 
@@ -40,8 +40,8 @@ O `./demo.sh instalar` instala o mise se faltar (e o `preparar` roda `mise trust
 ## Código
 
 ```bash
-git clone --recurse-submodules https://github.com/jmfdev6/isobus_flutter.git
-cd isobus_flutter
+git clone --recurse-submodules https://github.com/jmfdev6/isobus_fluter.git
+cd isobus_fluter
 ```
 
 A AgIsoStack++ é um submódulo em `third_party/AgIsoStack-plus-plus`. Esqueceu o `--recurse-submodules`? O `preparar` roda `git submodule update --init --recursive`.
@@ -52,7 +52,7 @@ A AgIsoStack++ é um submódulo em `third_party/AgIsoStack-plus-plus`. Esqueceu 
 ./demo.sh preparar
 ```
 
-O que ele faz, em ordem (veja [`demo.sh`](https://github.com/jmfdev6/isobus_flutter/blob/main/demo.sh)):
+O que ele faz, em ordem (veja [`demo.sh`](https://github.com/jmfdev6/isobus_fluter/blob/main/demo.sh)):
 
 1. confere Linux, `cmake`, `git`, `pkg-config` e o Flutter (ou o mise);
 2. `mise trust` + `mise install` (Flutter do `mise.toml`);

@@ -70,11 +70,11 @@ Exemplos de identificadores:
 
 ## Simuladores de rede
 
-O `./build/trator` ([`nativo/trator/trator.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/trator/trator.cpp)) foi feito a partir do exemplo [`nmea2000_generator`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/main/examples/nmea2000/nmea2000_generator) da AgIsoStack++ (MIT), e aceita os mesmos argumentos `--interface` e `--driver` dos exemplos.
+O `./build/trator` ([`nativo/trator/trator.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/trator/trator.cpp)) foi feito a partir do exemplo [`nmea2000_generator`](https://github.com/Open-Agriculture/AgIsoStack-plus-plus/tree/main/examples/nmea2000/nmea2000_generator) da AgIsoStack++ (MIT), e aceita os mesmos argumentos `--interface` e `--driver` dos exemplos.
 
 | Ferramenta | O que faz |
 |---|---|
-| [`scripts/send_rpm.sh RPM`](https://github.com/jmfdev6/isobus_flutter/blob/main/scripts/send_rpm.sh) | um EEC1 |
-| [`scripts/send_velocidade.sh KMH`](https://github.com/jmfdev6/isobus_flutter/blob/main/scripts/send_velocidade.sh) | address claim `0x01` e `0xFE49` contínuo |
+| [`scripts/send_rpm.sh RPM`](https://github.com/jmfdev6/isobus_fluter/blob/main/scripts/send_rpm.sh) | um EEC1 |
+| [`scripts/send_velocidade.sh KMH`](https://github.com/jmfdev6/isobus_fluter/blob/main/scripts/send_velocidade.sh) | address claim `0x01` e `0xFE49` contínuo |
 | `./build/trator --interface vcan0 --kmh KMH` | o trator automático no talhão da demo (60 × 120 m em Sinop-MT, passadas norte-sul de 7,6 m) |
 | simulador Flutter | o trator dirigível |

@@ -2,7 +2,7 @@
 
 ## O contrato: `agiso.h`
 
-[`nativo/ponte/agiso.h`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/agiso.h) é tudo o que o Dart enxerga. Funções `extern "C"` com visibilidade `default` (o resto da `.so` é oculto).
+[`nativo/ponte/agiso.h`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/agiso.h) é tudo o que o Dart enxerga. Funções `extern "C"` com visibilidade `default` (o resto da `.so` é oculto).
 
 ### Ciclo de vida
 
@@ -56,7 +56,7 @@ O callback tem **uma assinatura só** de propósito: `(int, double)` é trivial 
 
 ## O lado Dart: `Agiso`
 
-[`pacotes/agiso/lib/agiso.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/agiso.dart):
+[`pacotes/agiso/lib/agiso.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/agiso.dart):
 
 ```dart
 final agiso = Agiso();                 // acha a libagiso.so sozinha
@@ -97,7 +97,7 @@ Fechar o `NativeCallable` antes do `agiso_stop` deixaria a thread da pilha chama
 
 ## Usar a ponte sem Dart
 
-[`nativo/teste/teste.c`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/teste/teste.c) é o contrato em C puro, útil para isolar problemas:
+[`nativo/teste/teste.c`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/teste/teste.c) é o contrato em C puro, útil para isolar problemas:
 
 ```bash
 ./build/teste vcan0            # terminal A
@@ -106,7 +106,7 @@ Fechar o `NativeCallable` antes do `agiso_stop` deixaria a thread da pilha chama
 
 ## Compilação
 
-O [`CMakeLists.txt`](https://github.com/jmfdev6/isobus_flutter/blob/main/CMakeLists.txt) da raiz inclui a AgIsoStack++ como subdiretório e gera:
+O [`CMakeLists.txt`](https://github.com/jmfdev6/isobus_fluter/blob/main/CMakeLists.txt) da raiz inclui a AgIsoStack++ como subdiretório e gera:
 
 | Alvo | Fontes | Saída |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Créditos e origem de cada parte
 
-Este projeto foi construído **sobre projetos de código aberto e normas públicas**. Esta página diz, arquivo por arquivo, de onde veio cada parte, qual é a licença e o que foi mudado. A versão navegável está na [documentação](https://jmfdev6.github.io/isobus_flutter/creditos/).
+Este projeto foi construído **sobre projetos de código aberto e normas públicas**. Esta página diz, arquivo por arquivo, de onde veio cada parte, qual é a licença e o que foi mudado. A versão navegável está na [documentação](https://jmfdev6.github.io/isobus_fluter/creditos/).
 
 Cada arquivo de código também traz no cabeçalho uma linha `BASE:` (o projeto do qual foi feito) ou `REFERÊNCIA:` (o que foi consultado).
 

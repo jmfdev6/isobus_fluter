@@ -22,7 +22,7 @@ sequenceDiagram
 
 ## Do *object pool* à lista de desenho
 
-[`nativo/ponte/vt.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/vt.cpp) implementa o `VirtualTerminalServer` da AgIsoStack++ (área de dados de **480 × 480** px, 6 soft keys físicas de **80 × 80** px) e um `Pintor` que percorre a árvore de objetos da máscara ativa, recursivamente (até 32 níveis: *object pointers* podem formar ciclos), acumulando operações de desenho em coordenadas absolutas.
+[`nativo/ponte/vt.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/vt.cpp) implementa o `VirtualTerminalServer` da AgIsoStack++ (área de dados de **480 × 480** px, 6 soft keys físicas de **80 × 80** px) e um `Pintor` que percorre a árvore de objetos da máscara ativa, recursivamente (até 32 níveis: *object pointers* podem formar ciclos), acumulando operações de desenho em coordenadas absolutas.
 
 | Objeto VT | Vira |
 |---|---|
@@ -86,7 +86,7 @@ Os *Picture Graphics* são índices de cor por pixel (1, 4 ou 8 bits). A ponte c
 
 ## O lado Flutter
 
-[`apps/cabine/lib/tela_vt.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/apps/cabine/lib/tela_vt.dart):
+[`apps/cabine/lib/tela_vt.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/apps/cabine/lib/tela_vt.dart):
 
 - um `Timer` de **100 ms** lê o JSON; se a string não mudou, não há `setState`;
 - figuras novas são pedidas e decodificadas com `decodeImageFromPixels` e guardadas por ID;

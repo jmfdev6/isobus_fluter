@@ -1,10 +1,10 @@
 # Simulador e física
 
-O [`apps/simulador`](https://github.com/jmfdev6/isobus_flutter/tree/main/apps/simulador) é o trator na rede. A cada 100 ms ele chama `agiso_trator_mover`, e a ponte transmite o GPS NMEA 2000, a velocidade de solo (`0xFE49`) e a rotação (EEC1). As seções vêm do que a plantadeira informa ao TC da cabine (a ponte fareja o *process data*); como ele mesmo é o trator, não recebe de volta o GPS que manda, e chama `TcAutomatico.aoGps` direto para pintar o chão.
+O [`apps/simulador`](https://github.com/jmfdev6/isobus_fluter/tree/main/apps/simulador) é o trator na rede. A cada 100 ms ele chama `agiso_trator_mover`, e a ponte transmite o GPS NMEA 2000, a velocidade de solo (`0xFE49`) e a rotação (EEC1). As seções vêm do que a plantadeira informa ao TC da cabine (a ponte fareja o *process data*); como ele mesmo é o trator, não recebe de volta o GPS que manda, e chama `TcAutomatico.aoGps` direto para pintar o chão.
 
 ## Física
 
-[`fisica.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/apps/simulador/lib/fisica.dart), integrada a cada quadro:
+[`fisica.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/apps/simulador/lib/fisica.dart), integrada a cada quadro:
 
 | Constante | Valor |
 |---|---|
@@ -56,4 +56,4 @@ Autoteste: `cd apps/simulador && dart --enable-asserts lib/fisica.dart`.
 
 ## Painel
 
-[`painel.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/apps/simulador/lib/painel.dart): o volante arrastável (acumula voltas, com pomo de manobra), velocímetro, conta-giros e marcha, e a alavanca do acelerador.
+[`painel.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/apps/simulador/lib/painel.dart): o volante arrastável (acumula voltas, com pomo de manobra), velocímetro, conta-giros e marcha, e a alavanca do acelerador.

@@ -1,8 +1,8 @@
 site_name: Cabine ISOBUS em Flutter
 site_description: Documentação técnica da cabine ISOBUS em Flutter (Dart FFI + AgIsoStack++) da demo do DevFest Cerrado Nortão 2026
-site_url: https://jmfdev6.github.io/isobus_flutter/
-repo_url: https://github.com/jmfdev6/isobus_flutter
-repo_name: jmfdev6/isobus_flutter
+site_url: https://jmfdev6.github.io/isobus_fluter/
+repo_url: https://github.com/jmfdev6/isobus_fluter
+repo_name: jmfdev6/isobus_fluter
 edit_uri: edit/main/docs/
 copyright: MIT · AgIsoStack++ © The Open-Agriculture Developers
 

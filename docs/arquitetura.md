@@ -95,12 +95,12 @@ O mapa de cobertura é preenchido pelo **estado real** que a plantadeira informa
 
 ## Leitura sugerida do código
 
-1. [`nativo/ponte/agiso.h`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/agiso.h): o contrato
-2. [`nativo/teste/teste.c`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/teste/teste.c): o contrato usado em C puro
-3. [`nativo/ponte/agiso.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/agiso.cpp): rede, NMEA 2000, modos
-4. [`pacotes/agiso/lib/agiso.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/agiso.dart): o FFI
-5. [`apps/cabine/lib/main.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/apps/cabine/lib/main.dart): o app
-6. [`nativo/ponte/vt.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/vt.cpp) → [`apps/cabine/lib/tela_vt.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/apps/cabine/lib/tela_vt.dart): o VT
-7. [`nativo/ponte/tc.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/ponte/tc.cpp) → [`pacotes/agiso/lib/geo.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/geo.dart): o TC
+1. [`nativo/ponte/agiso.h`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/agiso.h): o contrato
+2. [`nativo/teste/teste.c`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/teste/teste.c): o contrato usado em C puro
+3. [`nativo/ponte/agiso.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/agiso.cpp): rede, NMEA 2000, modos
+4. [`pacotes/agiso/lib/agiso.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/agiso.dart): o FFI
+5. [`apps/cabine/lib/main.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/apps/cabine/lib/main.dart): o app
+6. [`nativo/ponte/vt.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/vt.cpp) → [`apps/cabine/lib/tela_vt.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/apps/cabine/lib/tela_vt.dart): o VT
+7. [`nativo/ponte/tc.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/ponte/tc.cpp) → [`pacotes/agiso/lib/geo.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/geo.dart): o TC
 
 Os comentários `// [passo N]` … `// [/passo N]` marcam o que cada etapa da [palestra](palestra.md) acrescentou.

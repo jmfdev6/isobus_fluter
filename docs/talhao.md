@@ -2,7 +2,7 @@
 
 ## O modelo de talhão
 
-[`Talhao`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/geo.dart) guarda, **em metros** (leste, norte) a partir de uma origem (o canto sudoeste):
+[`Talhao`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/geo.dart) guarda, **em metros** (leste, norte) a partir de uma origem (o canto sudoeste):
 
 - `contorno`: uma lista de polígonos (anel externo + buracos). "Dentro" é decidido por **par-ou-ímpar**: um raio para leste cruza as bordas um número ímpar de vezes;
 - `zonas`: polígonos com uma taxa (sementes/ha), o mapa de prescrição;
@@ -26,4 +26,4 @@ Para talhões de alguns quilômetros, o erro é de centímetros, muito menor que
 
 ## Trocar o talhão
 
-O talhão vem do `Talhao.padrao()`, em [`geo.dart`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/geo.dart). Para outro campo, mude ali o contorno, as zonas e a origem. Se o `./build/trator` for usado (`--automatico`), mude também as constantes do topo de [`trator.cpp`](https://github.com/jmfdev6/isobus_flutter/blob/main/nativo/trator/trator.cpp), para ele andar no mesmo lugar.
+O talhão vem do `Talhao.padrao()`, em [`geo.dart`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/geo.dart). Para outro campo, mude ali o contorno, as zonas e a origem. Se o `./build/trator` for usado (`--automatico`), mude também as constantes do topo de [`trator.cpp`](https://github.com/jmfdev6/isobus_fluter/blob/main/nativo/trator/trator.cpp), para ele andar no mesmo lugar.

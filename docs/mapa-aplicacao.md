@@ -4,7 +4,7 @@ O mapa de aplicação (*as-applied*) registra **onde e quanta semente caiu**. Um
 
 ## A grade
 
-[`MapaAplicacao`](https://github.com/jmfdev6/isobus_flutter/blob/main/pacotes/agiso/lib/geo.dart):
+[`MapaAplicacao`](https://github.com/jmfdev6/isobus_fluter/blob/main/pacotes/agiso/lib/geo.dart):
 
 | Campo | Tipo | Conteúdo |
 |---|---|---|
