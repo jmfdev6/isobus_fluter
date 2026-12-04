@@ -6,7 +6,7 @@
 
 **O computador de bordo de um trator, feito em Flutter, rodando no seu notebook. Não precisa de trator nenhum.**
 
-Este projeto vai ser apresentado ao vivo no **DevFest Cerrado Nortão 2026**. Ele é aberto (open source): qualquer pessoa pode baixar, rodar, estudar e melhorar.
+Este projeto vai ser apresentado ao vivo no **DevFest Cerrado 2026**. Ele é aberto (open source): qualquer pessoa pode baixar, rodar, estudar e melhorar.
 
 ![A cabine ISOBUS: a tela da plantadeira, com a seção 6 cortada pelo TC na sobreposição](docs/imagens/cabine.png)
 
